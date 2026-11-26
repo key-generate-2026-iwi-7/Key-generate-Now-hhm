@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK PREMIUM KEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00ff9c;--c:#00e5ff;--r:#ff2e63;--bg:#02060a;--card:rgba(4,18,16,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--g);font-family:'Share Tech Mono',monospace;min-height:100vh;padding:16px 14px 60px}
+#rain{position:fixed;inset:0;z-index:-2;opacity:.35}
+body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-family:Orbitron;font-weight:900;font-size:30px;letter-spacing:4px;text-align:center;color:#fff;text-shadow:0 0 18px var(--g),2px 0 var(--r),-2px 0 var(--c);animation:gl 3s infinite}
+@keyframes gl{0%,92%,100%{text-shadow:0 0 18px var(--g),0 0 transparent}94%{text-shadow:3px 0 var(--r),-3px 0 var(--c)}96%{text-shadow:-3px 0 var(--r),3px 0 var(--c)}}
+.sub{text-align:center;font-size:12px;letter-spacing:3px;color:var(--c);margin:6px 0 16px}
+.card{background:var(--card);border:1px solid rgba(0,255,156,.35);border-radius:14px;padding:16px;margin-bottom:14px;backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(0,255,156,.12),inset 0 0 20px rgba(0,255,156,.04)}
+.card h2{font-family:Orbitron;font-size:13px;letter-spacing:2px;margin-bottom:12px;color:var(--c)}
+.card h2:before{content:"> ";color:var(--g)}
+label{display:block;font-size:11px;color:#6fd9b4;margin:10px 0 4px;letter-spacing:1px}
+input,select{width:100%;background:#00110d;border:1px solid rgba(0,255,156,.4);color:var(--g);border-radius:8px;padding:11px;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--c);box-shadow:0 0 12px rgba(0,229,255,.4)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{cursor:pointer;font-family:Orbitron;font-weight:800;letter-spacing:2px;border:0;border-radius:10px;padding:13px;width:100%;margin-top:14px;color:#00130c;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 22px rgba(0,255,156,.5);transition:.2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.5}
+.mini{width:auto;margin:0;padding:5px 9px;font-size:10px;letter-spacing:1px;box-shadow:none}
+.mini.r{background:var(--r);color:#fff}.mini.o{background:transparent;border:1px solid var(--c);color:var(--c)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-family:Orbitron;font-size:20px;color:#fff}.stats span{font-size:10px;color:#6fd9b4}
+#out{margin-top:12px;display:none;border:1px dashed var(--g);border-radius:10px;padding:12px;font-size:15px;color:#fff;word-break:break-all;line-height:1.9}
+#log{height:130px;overflow-y:auto;font-size:12px;line-height:1.6}
+#log .ok{color:var(--g)}#log .er{color:var(--r)}#log .in{color:var(--c)}
+.k{border-bottom:1px solid rgba(0,255,156,.15);padding:10px 0;font-size:12px}
+.k code{color:#fff;font-size:13px;word-break:break-all}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10px;margin-left:4px;border:1px solid}
+.t-active{color:var(--g)}.t-expired{color:#ffb300}.t-revoked{color:var(--r)}.t-bound{color:var(--c)}
+.acts{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-size:11px;color:#4fa88a;margin-top:8px;line-height:1.5}
+</style></head><body>
+<canvas id="rain"></canvas>
+<div class="wrap">
+<h1>MK VIP</h1><div class="sub">[ KEY FORGE // SECURE ACCESS NODE ]</div>
+
+<div class="card"><div class="stats">
+<div><b id="sT">0</b><span>TOTAL</span></div><div><b id="sA">0</b><span>ACTIVE</span></div>
+<div><b id="sB">0</b><span>BOUND</span></div><div><b id="sE">0</b><span>DEAD</span></div></div></div>
+
+<div class="card"><h2>GENERATE KEY</h2>
+<div class="row"><div><label>VALIDITY</label><select id="hrs">
+<option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option>
+<option value="720">30 days</option><option value="0">Lifetime</option></select></div>
+<div><label>COUNT (1-50)</label><input id="cnt" type="number" value="1" min="1" max="50"></div></div>
+<label>NOTE / CLIENT</label><input id="note" placeholder="optional">
+<button id="gb" onclick="gen()">⚡ FORGE KEY</button>
+<div id="out"></div></div>
+
+<div class="card"><h2>KEY DATABASE</h2>
+<button class="mini o" style="margin:0 0 8px" onclick="list()">↻ REFRESH</button><div id="list"></div></div>
+
+<div class="card"><h2>TERMINAL</h2><div id="log"><div class="in">[boot] AID PRO key forge online...</div></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// ============================================================
+//  👇 இந்த ஒரே வரியில் மட்டும் உங்கள் URL ஐ மாற்றவும் 👇
+const DB_URL = "https://key-wabsite-default-rtdb.firebaseio.com/";
+// ============================================================
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function log(t,c){const d=document.createElement('div');d.className=c||'';d.textContent='['+new Date().toLocaleTimeString()+'] '+t;$('log').appendChild(d);$('log').scrollTop=1e9}
+function base(){if(DB_URL.indexOf('YOUR-PROJECT')>-1)throw new Error('Server not configured');return DB_URL.replace(/\/+$/,'')+'/'}
+async function fb(path,method,body){
+  const r=await fetch(base()+path+'.json',{method:method||'GET',headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Server error '+r.status);
+  return r.json();
+}
+function makeKey(){const a=new Uint8Array(6);crypto.getRandomValues(a);const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();return 'MR-VIP-'+h.slice(0,4)+'-'+h.slice(4,8)+'-'+h.slice(8,12)}
+async function gen(){
+  const b=$('gb');b.disabled=true;
+  try{
+    const n=Math.max(1,Math.min(50,+$('cnt').value||1)),h=+$('hrs').value,note=$('note').value.trim(),keys=[];
+    log('Forging '+n+' key(s)...','in');
+    for(let i=0;i<n;i++){
+      const k=makeKey();
+      const rec=await fb('userinfo/'+k,'PUT',{password:k,status:'active',deviceId:null,activatedAt:null,createdAt:{'.sv':'timestamp'},expiryHours:h,note:note});
+      if(!rec||!rec.createdAt)throw new Error('Save not confirmed');
+      keys.push(k);
+    }
+    $('out').style.display='block';
+    $('out').innerHTML=keys.map(k=>esc(k)).join('<br>')+'<br><button class="mini o" onclick="copyKeys()">COPY</button>';
+    $('out').dataset.k=keys.join('\n');
+    log(keys.length+' key(s) saved ✔','ok');list();
+  }catch(e){log(e.message,'er')}
+  b.disabled=false;
+}
+function copyKeys(){navigator.clipboard.writeText($('out').dataset.k).then(()=>log('Copied to clipboard','ok'),()=>log('Copy failed','er'))}
+function state(v){
+  if(v.status==='revoked')return 'revoked';
+  if(v.expiryHours>0&&v.createdAt&&Date.now()>v.createdAt+v.expiryHours*36e5)return 'expired';
+  return 'active';
+}
+async function list(){
+  try{
+    const d=await fb('userinfo')||{};const e=Object.entries(d).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+    let a=0,bd=0,x=0;
+    $('list').innerHTML=e.map(([k,v])=>{const s=state(v);if(s==='active')a++;else x++;if(v.deviceId)bd++;
+      const ek=esc(k);
+      return '<div class="k"><code>'+ek+'</code><span class="tag t-'+s+'">'+s.toUpperCase()+'</span><span class="tag '+(v.deviceId?'t-bound':'')+'">'+(v.deviceId?'BOUND':'FREE')+'</span><br>'
+      +esc(v.note||'')+' '+(v.expiryHours>0?'· '+v.expiryHours+'h':'· lifetime')
+      +'<div class="acts"><button class="mini o" data-a="reset" data-k="'+ek+'">RESET DEVICE</button><button class="mini r" data-a="revoke" data-k="'+ek+'">REVOKE</button><button class="mini r" data-a="del" data-k="'+ek+'">DELETE</button></div></div>'}).join('')||'<div class="hint">No keys yet.</div>';
+    $('sT').textContent=e.length;$('sA').textContent=a;$('sB').textContent=bd;$('sE').textContent=x;
+    log('Loaded '+e.length+' key(s)','ok');
+  }catch(err){log(err.message,'er')}
+}
+$('list').addEventListener('click',async ev=>{
+  const t=ev.target.closest('button');if(!t)return;const k=t.dataset.k,a=t.dataset.a;
+  try{
+    if(a==='revoke')await fb('userinfo/'+k+'/status','PUT','revoked');
+    if(a==='reset')await fb('userinfo/'+k+'/deviceId','PUT',null);
+    if(a==='del'){if(!confirm('Delete '+k+'?'))return;await fb('userinfo/'+k,'DELETE')}
+    log(a.toUpperCase()+' → '+k,'ok');list();
+  }catch(e){log(e.message,'er')}
+});
+// matrix rain
+const cv=$('rain'),cx=cv.getContext('2d');let cols,drops;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/16);drops=Array(cols).fill(1)}
+rs();addEventListener('resize',rs);
+setInterval(()=>{cx.fillStyle='rgba(2,6,10,.08)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#00ff9c';cx.font='15px monospace';
+  drops.forEach((y,i)=>{cx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);if(y*16>cv.height&&Math.random()>.975)drops[i]=0;drops[i]++})},50);
+list();
+</script></body></html>
